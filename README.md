@@ -1,6 +1,10 @@
 # UsageViewer
 
 <p align="center">
+  <img src="src/Assets/UsageViewer.png" width="220" alt="Logo de UsageViewer">
+</p>
+
+<p align="center">
   <a href="https://github.com/jstihl01/UsageViewer/releases/latest/download/UsageViewer-Setup-x64.exe"><img src="assets/descargar.svg" width="220" alt="Descargar UsageViewer"></a>
 </p>
 
