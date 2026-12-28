@@ -1,6 +1,6 @@
 # Matriz de revisión · Usage Viewer 1.1.3
 
-Esta es la matriz de las **53 observaciones del primer informe**. El segundo informe del 17/11/2026 y sus **51 observaciones nuevas** se resumen, con identidad del documento y límites, en [REVISION_2026-11-17.md](REVISION_2026-11-17.md). Ambas revisiones se contrastan con el código actual, sin dar por superadas comprobaciones que requieren una cuenta real.
+Esta es la matriz de las **53 observaciones del primer informe**. El segundo informe del 17/11/2026 y sus **51 observaciones nuevas** se resumen, con identidad del documento y límites, en [REVISION_2026-11-17.md](revision-2026-11-17.md). Ambas revisiones se contrastan con el código actual, sin dar por superadas comprobaciones que requieren una cuenta real.
 
 **C** = corregida y probada automáticamente. **M** = mitigada, con la reserva indicada. **P** = pendiente de validación manual del escenario completo. **D** = documentada, sin equivaler a prueba automática. **A** = aplazada por decisión expresa.
 

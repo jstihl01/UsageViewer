@@ -6,7 +6,7 @@ function Assert-GitCheckout([string]$Root) {
     if([IO.Path]::GetFullPath($top.Trim()) -ne [IO.Path]::GetFullPath($Root)){throw 'Compila desde la raíz de un clon de Usage Viewer; no desde un ZIP dentro de otro repositorio.'}
 }
 function Assert-VersionDocuments([string]$Root,[string]$Version) {
-    foreach($name in @('NOTAS_VERSION.md','MIGRACION.md','COMPROBACIONES.md','AUDITORIA.md','REVISION_2026-11-17.md')) {
+    foreach($name in @('docs/versiones/notas-de-version.md','docs/versiones/migracion.md','docs/mantenimiento/comprobaciones-manuales.md','docs/mantenimiento/auditorias/auditoria.md','docs/mantenimiento/auditorias/revision-2026-11-17.md')) {
         $first=Get-Content -LiteralPath (Join-Path $Root $name) -TotalCount 1
         if($first -notmatch ('\b'+[regex]::Escape($Version)+'\b')){throw "La cabecera de $name no corresponde a $Version."}
     }

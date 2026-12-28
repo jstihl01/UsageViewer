@@ -92,8 +92,10 @@ Copy-Item '.build/Codex-NOTICE.download' (Join-Path $stage 'codex/NOTICE.txt')
 Copy-Item '.build/Ratatui-MIT.txt' (Join-Path $stage 'licenses/Ratatui-MIT.txt')
 Copy-Item '.build/WPF-THIRD-PARTY-NOTICES.txt','.build/WinForms-THIRD-PARTY-NOTICES.txt' (Join-Path $stage 'licenses')
 Copy-Item LICENSE (Join-Path $stage 'LICENSE.txt')
-Copy-Item COMPROBACIONES.md,PRIVACIDAD.md (Join-Path $stage 'licenses')
-Copy-Item MIGRACION.md,TERCEROS.md (Join-Path $stage 'licenses')
+Copy-Item 'docs/mantenimiento/comprobaciones-manuales.md' (Join-Path $stage 'licenses/COMPROBACIONES.md')
+Copy-Item 'docs/privacidad.md' (Join-Path $stage 'licenses/PRIVACIDAD.md')
+Copy-Item 'docs/versiones/migracion.md' (Join-Path $stage 'licenses/MIGRACION.md')
+Copy-Item 'docs/terceros.md' (Join-Path $stage 'licenses/TERCEROS.md')
 foreach($name in @('Microsoft.NETCore.App.Runtime.win-x64','Microsoft.WindowsDesktop.App.Runtime.win-x64')) {
     $package=Join-Path $env:NUGET_PACKAGES ($name.ToLowerInvariant()+'\'+$pins.runtime)
     if(!(Test-Path $package)) { throw "No se encontró el runtime fijado: $name" }
@@ -184,10 +186,10 @@ $hash=(Get-FileHash $setup.FullName).Hash.ToLowerInvariant()
     installer=@{name=$setup.Name;sha256=$hash;bytes=$setup.Length};
     workflowRun=$env:GITHUB_RUN_ID;workflowCommit=$env:GITHUB_SHA} |
     ConvertTo-Json -Depth 8 | Set-Content -Encoding utf8 'dist/UsageViewer-provenance.json'
-Copy-Item MIGRACION.md 'dist/UsageViewer-MIGRACION.md'
-Copy-Item COMPROBACIONES.md 'dist/UsageViewer-COMPROBACIONES.md'
-Copy-Item AUDITORIA.md 'dist/UsageViewer-AUDITORIA.md'
-Copy-Item REVISION_2026-11-17.md 'dist/UsageViewer-REVISION.md'
+Copy-Item 'docs/versiones/migracion.md' 'dist/UsageViewer-MIGRACION.md'
+Copy-Item 'docs/mantenimiento/comprobaciones-manuales.md' 'dist/UsageViewer-COMPROBACIONES.md'
+Copy-Item 'docs/mantenimiento/auditorias/auditoria.md' 'dist/UsageViewer-AUDITORIA.md'
+Copy-Item 'docs/mantenimiento/auditorias/revision-2026-11-17.md' 'dist/UsageViewer-REVISION.md'
 Compress-Archive -Path (Join-Path $results '*.trx'),'.build/nuget-audit.json','.build/inno-build.log' -DestinationPath 'dist/UsageViewer-pruebas.zip' -Force
 foreach($file in $beforeAssets.Keys) {if((Get-FileHash $file).Hash -ne $beforeAssets[$file]) {throw 'La compilación modificó el logo versionado.'}}
 Remove-Item -LiteralPath $cleanup -Force

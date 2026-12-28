@@ -14,7 +14,7 @@ $files=@('UsageViewer-Setup-x64.exe','UsageViewer-Setup-x64.exe.sha256','UsageVi
     'UsageViewer-REVISION.md','UsageViewer-pruebas.zip')
 Assert-VersionDocuments $root $version
 if($Mode -eq 'Publish' -and $Stable -and !$AcceptPendingManualChecks) {
-    $manual=Get-Content (Join-Path $root 'COMPROBACIONES.md') -Raw
+    $manual=Get-Content (Join-Path $root 'docs/mantenimiento/comprobaciones-manuales.md') -Raw
     if($manual -match '\|\s*Pendiente\s*\|'){throw 'Hay verificaciones manuales pendientes. Publica como preliminar; una excepción estable exige -AcceptPendingManualChecks explícito.'}
 }
 $token=$env:GITHUB_TOKEN
@@ -91,7 +91,7 @@ if($Mode -eq 'Verify') {
 }
 if($release -and !$release.draft) {throw 'La versión ya está publicada; no se sobrescribe.'}
 if(!$release) {
-    $notes=Get-Content (Join-Path $root 'NOTAS_VERSION.md') -Raw
+    $notes=Get-Content (Join-Path $root 'docs/versiones/notas-de-version.md') -Raw
     $release=Api POST "$api/releases" @{tag_name=$tag;target_commitish=$commit;name="Usage Viewer $version";
         body=$notes;draft=$true;prerelease=(!$Stable)}
 }
